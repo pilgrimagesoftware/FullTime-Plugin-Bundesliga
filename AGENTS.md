@@ -58,8 +58,8 @@ before any second plugin (EPL, national teams) is attempted.
 - `Cargo.toml` depends on `fulltime-plugin-api = "0.1.1"` from crates.io (the
   `add-host-fetch-capability` change merged and released as `0.1.1`, not `0.2.0` as
   originally planned — a squash-merge dropped the `feat!:` prefix, so `git-cliff`
-  under-bumped it; see `fulltime-plugin-api`'s `RELEASING.md` for the squash-merge subject
-  requirement this caused).
+  under-bumped it; see `fulltime-plugin-api`'s `RELEASING.md` for the merge-commits-only
+  policy).
 - The plugin manifest declares `api.openligadb.de` as the sole network host and targets
   `interface_version = "2.0"`.
 - `Cargo.toml` depends on `openligadb = { version = "0.0.13", default-features = false }`.
