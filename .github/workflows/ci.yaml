@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   ci:
-    uses: pilgrimagesoftware/github-actions/.github/workflows/rust-ci.yaml@master
+    uses: pilgrimagesoftware/github-actions/.github/workflows/rust-ci.yaml@81ec97e9cfea91553587c0fe3839d11b0e00050c # master
     with:
       test-args: "--all-features --workspace"
       no-default-features-test: true
