@@ -11,6 +11,7 @@ keywords = ["fulltime", "plugin", "wasm", "football", "bundesliga"]
 categories = ["data-structures"]
 authors = ["Paul Schifferer <paul@schifferers.net>"]
 exclude = [".github/*", ".gitignore"]
+publish = false
 
 [lib]
 crate-type = ["cdylib", "rlib"]

@@ -2,8 +2,8 @@
 
 ## Supported Versions
 
-This crate is pre-1.0. Only the latest version published on
-[crates.io](https://crates.io/crates/fulltime-plugin-bundesliga) receives security fixes. Please upgrade before
+This crate is pre-1.0. Only the latest
+[GitHub Release](https://github.com/pilgrimagesoftware/FullTime-Plugin-Bundesliga/releases) receives security fixes. Please upgrade before
 reporting an issue to confirm it still reproduces.
 
 ## Reporting a Vulnerability
