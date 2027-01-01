@@ -1,3 +1,21 @@
+
+## [0.1.0] - 2027-01-01
+
+
+### Added
+
+- Implement Bundesliga reference plugin (#3)
+
+- Adopt localized display name manifest fields
+
+
+### Documentation
+
+- Propose bundesliga-reference-plugin change
+
+- Point README and security policy at GitHub Releases
+
+
 ## [Unreleased]
 
 ### Added
