@@ -19,21 +19,18 @@ Check the generated `CHANGELOG.md` section and the version bump on the PR.
 Fix anything wrong by pushing to the `release/<version>` branch directly (or re-running Prepare Release, which force-pushes and updates the same PR).
 Merge into `master` once CI passes.
 
-## 3. Tag and publish
+## 3. Tag and release
 
 Merging the release PR triggers **Tag Release**, which tags `master` as `v<version>`.
 The tag push triggers **Release**, which:
 
 1. Re-runs the test suite against the tagged commit.
-2. Publishes to crates.io.
-3. Cuts a GitHub Release with that tag's changelog section as the release notes.
-4. Merges `master` back into `develop` so the version bump and changelog aren't lost on the next release cycle.
+2. Cuts a GitHub Release with that tag's changelog section as the release notes.
+3. Merges `master` back into `develop` so the version bump and changelog aren't lost on the next release cycle.
 
-## crates.io authentication
-
-Publishing uses crates.io OIDC trusted publishing (`rust-lang/crates-io-auth-action`, via `release.yaml`'s `trusted-publishing: true` input) — no long-lived token in CI.
-This requires bootstrapping the crate on crates.io with a one-time publish (`v0.1.0`) using a `CRATES_API_KEY` token, then configuring `fulltime-plugin-bundesliga` as a trusted publisher on crates.io before the first automated release runs.
+GitHub Releases are the only distribution channel.
+The crate isn't published to crates.io (`publish = false` in `Cargo.toml`).
 
 ## Manually re-running a release
 
-If **Release** needs to be re-run for an existing tag (e.g. crates.io publish failed after the GitHub Release was already cut), trigger it manually with the `tag` input set to the existing `vX.Y.Z` tag rather than pushing a new tag.
+If **Release** needs to be re-run for an existing tag (e.g. the merge back into `develop` failed), trigger it manually with the `tag` input set to the existing `vX.Y.Z` tag rather than pushing a new tag.

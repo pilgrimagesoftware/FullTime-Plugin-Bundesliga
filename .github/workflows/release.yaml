@@ -21,6 +21,6 @@ jobs:
     with:
       tag: ${{ inputs.tag }}
       test-args: "--all-features --workspace"
-      trusted-publishing: true
+      publish-to-crates-io: false
       merge-back-branch: develop
     secrets: inherit
