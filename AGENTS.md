@@ -62,7 +62,7 @@ before any second plugin (EPL, national teams) is attempted.
   policy).
 - The plugin manifest declares `api.openligadb.de` as the sole network host and targets
   `interface_version = "2.0"`.
-- `Cargo.toml` depends on `openligadb = { version = "0.0.13", default-features = false }`.
+- `Cargo.toml` depends on `openligadb = { version = "1.0.0", default-features = false }`.
   `openligadb` 0.0.13 added an `http-client` Cargo feature (default-on) gating
   `reqwest`/`async-trait`/`url`; this plugin needs none of that (it deserializes via
   `serde_json` directly into `openligadb::models::*`, never calling `openligadb`'s own

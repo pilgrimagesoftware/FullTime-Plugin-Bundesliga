@@ -60,9 +60,10 @@ pub fn map_team(team: &Team) -> Result<CanonicalTeam, ProviderError> {
 /// Returns [`ProviderError::SchemaMappingFailure`] if kickoff time, either team's name, or
 /// a final score value can't be represented in the canonical schema.
 pub fn map_fixture(m: &Match, competition_id: &str) -> Result<Fixture, ProviderError> {
+    // Same `...Z` form the API sends; the canonical schema carries kickoff as a string.
     let kickoff = m
         .when_utc
-        .clone()
+        .map(|utc| utc.format("%Y-%m-%dT%H:%M:%SZ").to_string())
         .ok_or_else(|| failure(format!("match {} has no matchDateTimeUTC", m.id)))?;
 
     let status = if m.is_finished {
@@ -194,6 +195,7 @@ mod tests {
         assert_eq!(fixture.id, "72395");
         assert_eq!(fixture.status, FixtureStatus::Finished);
         assert_eq!(fixture.group.as_deref(), Some("21. Spieltag"));
+        assert!(raw.contains(&format!("\"matchDateTimeUTC\": \"{}\"", fixture.kickoff)));
         assert_eq!(fixture.home_team.short_name, "Leipzig");
         assert_eq!(fixture.away_team.short_name, "St. Pauli");
         // The fixture carries a halftime (type_id 1) and a final (type_id 2) result; only

@@ -17,7 +17,7 @@ crate-type = ["cdylib", "rlib"]
 
 [dependencies]
 fulltime-plugin-api = "0.3.0"
-openligadb = { version = "0.0.13", default-features = false }
+openligadb = { version = "1.0.0", default-features = false }
 serde = { version = "1.0", default-features = false, features = ["derive", "std"] }
 serde_json = { version = "1.0", default-features = false, features = ["std"] }
 thiserror = { version = "2.0", default-features = false, features = ["std"] }
@@ -25,5 +25,5 @@ thiserror = { version = "2.0", default-features = false, features = ["std"] }
 [dev-dependencies]
 proptest = "1"
 reqwest = { version = "0.13", default-features = false, features = ["blocking"] }
-openligadb = { version = "0.0.13", default-features = false, features = ["http-client"] }
+openligadb = { version = "1.0.0", default-features = false, features = ["http-client"] }
 tokio = { version = "1", default-features = false, features = ["rt", "rt-multi-thread"] }
