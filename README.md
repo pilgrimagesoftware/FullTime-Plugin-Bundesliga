@@ -1,7 +1,5 @@
 # FullTime-Plugin-Bundesliga
 
-[![Crates.io](https://img.shields.io/crates/v/fulltime-plugin-bundesliga.svg)](https://crates.io/crates/fulltime-plugin-bundesliga)
-[![docs.rs](https://img.shields.io/docsrs/fulltime-plugin-bundesliga)](https://docs.rs/fulltime-plugin-bundesliga)
 [![CI](https://github.com/pilgrimagesoftware/FullTime-Plugin-Bundesliga/actions/workflows/ci.yaml/badge.svg)](https://github.com/pilgrimagesoftware/FullTime-Plugin-Bundesliga/actions/workflows/ci.yaml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
