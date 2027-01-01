@@ -1,0 +1,26 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Existing tag to (re-)run the release for, e.g. v0.1.0"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+  id-token: write
+
+jobs:
+  release:
+    uses: pilgrimagesoftware/github-actions/.github/workflows/rust-release.yaml@81ec97e9cfea91553587c0fe3839d11b0e00050c # master
+    with:
+      tag: ${{ inputs.tag }}
+      test-args: "--all-features --workspace"
+      publish-to-crates-io: false
+      merge-back-branch: develop
+    secrets: inherit
